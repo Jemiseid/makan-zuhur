@@ -62,7 +62,7 @@
   ];
 
   var TOTAL = HABITS.length;
-  var KEYS = { theme: 'makan-zuhur-theme', data: 'makan-zuhur-data', summary: 'makan-zuhur-summary-open' };
+  var KEYS = { theme: 'makan-zuhur-theme', data: 'makan-zuhur-data' };
 
   /* ---------------- storage ---------------- */
   function loadData() {
@@ -395,16 +395,6 @@
     });
   }
 
-  function setSummary(open) {
-    $('summaryToggle').setAttribute('aria-expanded', open ? 'true' : 'false');
-    $('summaryToggle').textContent = open ? 'ደብቅ' : 'አሳይ';
-    $('summaryBody').hidden = !open;
-    try { localStorage.setItem(KEYS.summary, open ? '1' : '0'); } catch (e) {}
-  }
-  $('summaryToggle').addEventListener('click', function () {
-    setSummary($('summaryBody').hidden);
-  });
-
   /* ---------------- note ---------------- */
   var noteTimer = null;
   var noteInput = $('noteInput');
@@ -477,9 +467,6 @@
     renderSummary();
     renderReading();
     loadNote();
-    var savedSummary = null;
-    try { savedSummary = localStorage.getItem(KEYS.summary); } catch (e) {}
-    setSummary(savedSummary !== '0');
 
     // Reset view when a new day starts while the app stays open.
     var key = todayKey();

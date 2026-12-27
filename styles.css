@@ -344,6 +344,28 @@ textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56, 189
 .summary-note-label { display: block; font-size: 0.68rem; font-weight: 700; color: var(--muted); margin-bottom: 2px; }
 .summary-none { margin: 0; font-size: 0.8rem; color: var(--muted); }
 
+.backup-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.act-btn {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 10px 22px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg-soft);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
+}
+.act-btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+.act-btn.primary {
+  border-color: transparent;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 8px 18px rgba(56, 189, 248, 0.25);
+}
+.act-btn.primary:hover { color: #fff; }
+
 .foot { text-align: center; color: var(--muted); font-size: 0.76rem; margin-top: 18px; }
 
 .help-card h3 { margin-bottom: 4px; }

@@ -132,6 +132,5 @@
       if (document.visibilityState === 'visible') check();
     });
     window.addEventListener('load', check);
-    setInterval(check, 60000);
   }).catch(function () {});
 })();

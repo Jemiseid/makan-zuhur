@@ -1,0 +1,88 @@
+name: Create app icons
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/create-icons.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  icons:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Pillow
+        run: pip install pillow
+
+      - name: Create PNG icons
+        run: |
+          python3 - <<'PY'
+          from PIL import Image, ImageDraw, ImageFilter
+
+          def make(size, path, maskable=False, rounded=True):
+              n = size * 4
+              bg = Image.new('RGBA', (n, n), (0, 0, 0, 0))
+              d = ImageDraw.Draw(bg)
+              if maskable:
+                  d.rectangle([0, 0, n, n], fill=(11, 16, 32, 255))
+              elif rounded:
+                  d.rounded_rectangle([0, 0, n - 1, n - 1], radius=int(n * 0.22), fill=(11, 16, 32, 255))
+              else:
+                  d.rectangle([0, 0, n, n], fill=(11, 16, 32, 255))
+              glow = Image.new('RGBA', (n, n), (0, 0, 0, 0))
+              gd = ImageDraw.Draw(glow)
+              r = n * 0.33
+              gd.ellipse([n * 0.5 - r, n * 0.5 - r, n * 0.5 + r, n * 0.5 + r], fill=(80, 150, 250, 70))
+              glow = glow.filter(ImageFilter.GaussianBlur(n * 0.05))
+              bg = Image.alpha_composite(bg, Image.composite(glow, Image.new('RGBA', (n, n), (0, 0, 0, 0)), bg.getchannel('A')))
+              m = Image.new('L', (n, n), 0)
+              md = ImageDraw.Draw(m)
+              R = n * 0.265
+              cx, cy = n * 0.5, n * 0.5
+              md.ellipse([cx - R, cy - R, cx + R, cy + R], fill=255)
+              r2 = R * 0.82
+              ox, oy = cx + R * 0.38, cy - R * 0.06
+              md.ellipse([ox - r2, oy - r2, ox + r2, oy + r2], fill=0)
+              grad = Image.new('RGBA', (n, n))
+              for x in range(n):
+                  t = x / (n - 1)
+                  col = (int(56 + (167 - 56) * t), int(189 + (139 - 189) * t), int(248 + (250 - 248) * t), 255)
+                  ImageDraw.Draw(grad).line([(x, 0), (x, n)], fill=col)
+              cres = Image.new('RGBA', (n, n), (0, 0, 0, 0))
+              cres.paste(grad, (0, 0), m)
+              img = Image.alpha_composite(bg, cres)
+              d = ImageDraw.Draw(img)
+              sr = n * 0.05
+              sx, sy = n * 0.665, n * 0.355
+              d.ellipse([sx - sr, sy - sr, sx + sr, sy + sr], fill=(251, 191, 36, 255))
+              img = img.resize((size, size), Image.LANCZOS)
+              img.save(path)
+
+          make(192, 'icons/icon-192.png')
+          make(512, 'icons/icon-512.png')
+          make(512, 'icons/icon-maskable-512.png', maskable=True)
+          make(180, 'icons/apple-touch-icon.png', rounded=False)
+          PY
+
+      - name: Commit icons
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add icons
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "Add PNG app icons for phone install"
+            git push
+          fi

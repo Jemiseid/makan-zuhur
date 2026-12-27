@@ -271,23 +271,8 @@ textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56, 189
 }
 
 /* ---------- weekly summary ---------- */
-.summary-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .summary-head h3 { margin-bottom: 2px; }
 .summary-head .hint { margin: 0; }
-.summary-toggle {
-  flex: 0 0 auto;
-  border: 1px solid var(--line);
-  background: var(--bg-soft);
-  color: var(--muted);
-  font: inherit;
-  font-size: 0.78rem;
-  font-weight: 600;
-  padding: 6px 12px;
-  border-radius: 99px;
-  cursor: pointer;
-  transition: all 0.18s ease;
-}
-.summary-toggle:hover { color: var(--text); border-color: var(--accent); }
 .summary-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 14px; }
 .stat {
   background: var(--bg-soft);

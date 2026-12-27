@@ -108,6 +108,17 @@
       <div id="readingBody" class="reading-body"></div>
     </section>
 
+    <section class="card backup-card">
+      <h3>የማስታወሻ ምትኬ</h3>
+      <p class="hint">ሂደትህንና ማስታወሻህን ወደ ፋይል አውጣ። ስልክ ሲቀየር ወይም አፑ ሲሰረዝ ፋይሉን መልሰህ አስገባ።</p>
+      <div class="backup-actions">
+        <button id="exportBtn" class="act-btn primary" type="button">አውጣ</button>
+        <button id="importBtn" class="act-btn" type="button">አስገባ</button>
+        <input id="importFile" type="file" accept="application/json,.json" hidden />
+      </div>
+      <div class="note-status" id="backupStatus"></div>
+    </section>
+
     <section class="card help-card">
       <h3>አዲስ እትም ሲመጣ</h3>
       <p class="hint">አዲስ እትም ሲሰራጭ «አዲስ እትም አለ።» ማስታወሻው በራሱ ይታያል። እነዚህን አድርግ፦</p>
@@ -119,7 +130,7 @@
       <p class="hint">ማስታወሻው ካልታየ ከአፑ ወደ ሌላ ስፍራ ሄደህ መልሰህ ክፈተው።</p>
     </section>
 
-    <footer class="foot">መካነ ዙሁር · እትም 9 · ዕለታዊ አስተሳሰብ በሰላምና በምስጋና</footer>
+    <footer class="foot">መካነ ዙሁር · እትም 10 · ዕለታዊ አስተሳሰብ በሰላምና በምስጋና</footer>
   </div>
   <div id="toast" class="toast" role="status"></div>
   <script src="app.js"></script>

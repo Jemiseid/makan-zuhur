@@ -126,23 +126,10 @@
 
   function onInstallClick() {
     if (!deferredPrompt) return;
-    var btn = document.getElementById('installBannerBtn');
     var promptEvent = deferredPrompt;
     deferredPrompt = null;
-    if (btn) btn.disabled = true;
     hideBanner();
-    try {
-      promptEvent.prompt();
-      if (promptEvent.userChoice && typeof promptEvent.userChoice.then === 'function') {
-        promptEvent.userChoice.then(function () {
-          if (btn) btn.disabled = false;
-        }, function () {
-          if (btn) btn.disabled = false;
-        });
-      }
-    } catch (e) {
-      if (btn) btn.disabled = false;
-    }
+    try { promptEvent.prompt(); } catch (e) {}
   }
 
   window.addEventListener('beforeinstallprompt', function (e) {

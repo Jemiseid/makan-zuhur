@@ -61,16 +61,10 @@
       reloading = true;
       button.disabled = true;
       button.textContent = 'በመጫን ላይ…';
-      try {
-        navigator.serviceWorker.getRegistration().then(function (reg) {
-          if (reg && reg.waiting) {
-            reg.waiting.postMessage({ type: 'SKIP_WAITING' });
-          }
-          setTimeout(function () { window.location.reload(); }, 150);
-        }).catch(function () { window.location.reload(); });
-      } catch (e) {
-        window.location.reload();
-      }
+      navigator.serviceWorker.getRegistration().then(function (reg) {
+        if (reg && reg.waiting) reg.waiting.postMessage({ type: 'SKIP_WAITING' });
+        setTimeout(function () { window.location.reload(); }, 150);
+      }).catch(function () { window.location.reload(); });
     });
 
     var close = document.createElement('button');

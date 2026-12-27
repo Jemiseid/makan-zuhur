@@ -254,8 +254,8 @@
     var n = 0;
     var d = new Date();
     // Today counts only when complete; otherwise start from yesterday.
-    var firstDay = getDay(data, dayKey(d));
-    if (firstDay.done.length < TOTAL) d.setDate(d.getDate() - 1);
+    var firstDay = data[dayKey(d)];
+    if (!firstDay || !Array.isArray(firstDay.done) || firstDay.done.length < TOTAL) d.setDate(d.getDate() - 1);
     while (true) {
       var rec = data[dayKey(d)];
       if (rec && Array.isArray(rec.done) && rec.done.length >= TOTAL) {

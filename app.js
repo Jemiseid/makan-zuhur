@@ -448,6 +448,80 @@
     });
   }
 
+  /* ---------------- backup ---------------- */
+  var backupStatus = $('backupStatus');
+  var backupTimer = null;
+  function setBackupStatus(msg) {
+    backupStatus.textContent = msg;
+    clearTimeout(backupTimer);
+    if (msg) backupTimer = setTimeout(function () { backupStatus.textContent = ''; }, 2600);
+  }
+  function exportData() {
+    var d = new Date();
+    var pad = function (n) { return String(n).padStart(2, '0'); };
+    var name = 'makan-zuhur-' + d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + '.json';
+    var payload = { app: 'makan-zuhur', version: 1, exportedAt: d.toISOString(), data: data };
+    var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+    setBackupStatus('ፋይሉ ወርዷል ✓');
+    toast('ሂደቱ ወደ ፋይል ወጥቷል');
+  }
+  function importText(text) {
+    var parsed = null;
+    try { parsed = JSON.parse(text); } catch (e) { parsed = null; }
+    var incoming = parsed && typeof parsed === 'object' && parsed.app === 'makan-zuhur' && parsed.data && typeof parsed.data === 'object' ? parsed.data : null;
+    if (!incoming) {
+      setBackupStatus('ፋይሉ ትክክል አይደለም።');
+      toast('ፋይሉ ትክክል አይደለም');
+      return;
+    }
+    var clean = {};
+    var count = 0;
+    Object.keys(incoming).forEach(function (k) {
+      if (!/^et-\d{4}-\d{2}-\d{2}$/.test(k)) return;
+      var rec = incoming[k];
+      if (!rec || typeof rec !== 'object') return;
+      var done = Array.isArray(rec.done) ? rec.done.filter(function (id) {
+        return HABITS.some(function (h) { return h.id === id; });
+      }) : [];
+      var note = typeof rec.note === 'string' ? rec.note : '';
+      clean[k] = { done: done, note: note };
+      count++;
+    });
+    if (!count) {
+      setBackupStatus('በፋይሉ ውስጥ የተመዘገበ ሂደት አልተገኘም።');
+      toast('ፋይሉ ትክክል አይደለም');
+      return;
+    }
+    data = clean;
+    saveData(data);
+    renderList();
+    renderProgress();
+    renderWeek();
+    renderSummary();
+    loadNote();
+    setBackupStatus('ሂደቱ ተመልሷል ✓');
+    toast('ሂደቱ ከፋይሉ ተመልሷል ✓');
+  }
+  $('exportBtn').addEventListener('click', exportData);
+  $('importBtn').addEventListener('click', function () { $('importFile').click(); });
+  $('importFile').addEventListener('change', function (ev) {
+    var file = ev.target.files && ev.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () { importText(String(reader.result || '')); };
+    reader.onerror = function () { setBackupStatus('ፋይሉ አልተነበበም።'); };
+    reader.readAsText(file);
+    ev.target.value = '';
+  });
+
   /* ---------------- toast ---------------- */
   var toastTimer = null;
   function toast(msg) {

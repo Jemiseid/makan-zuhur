@@ -1,9 +1,10 @@
-const CACHE_NAME = 'makan-zuhur-v4';
+const CACHE_NAME = 'makan-zuhur-v5';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
   './app.js',
+  './install.js',
   './manifest.json',
   './icons/icon.svg',
   './icons/icon-192.png',

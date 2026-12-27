@@ -108,7 +108,6 @@
 
   navigator.serviceWorker.addEventListener('controllerchange', function () {
     if (!hadController || reloading) return;
-    hadController = true;
     show();
   });
 
@@ -126,7 +125,6 @@
 
   navigator.serviceWorker.ready.then(function (reg) {
     watch(reg);
-    if (reg.waiting && navigator.serviceWorker.controller) show();
     function check() {
       try { reg.update(); } catch (e) {}
     }

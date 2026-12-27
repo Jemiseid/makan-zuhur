@@ -210,7 +210,7 @@
       var wrap = document.createElement('div');
       wrap.className = 'cat-items';
       items.forEach(function (h) {
-        wrap.appendChild(habitButton(h, today.done.indexOf(h.id) !== -1));
+        wrap.appendChild(habitButton(h, today.done.includes(h.id)));
       });
       block.appendChild(title);
       block.appendChild(wrap);
@@ -230,7 +230,7 @@
     renderWeek();
     renderSummary();
     if (added) {
-      var h = HABITS.filter(function (x) { return x.id === id; })[0];
+      var h = HABITS.find(function (x) { return x.id === id; });
       if (day.done.length === TOTAL) toast('ምስጋና ይሁን! የዛሬ ሁሉም 6 ልምምዶች ተጠናቀዋል ✨');
       else if (h) toast('«' + h.title + '» ተመዝግቧል');
     }
@@ -344,7 +344,7 @@
     days.forEach(function (d) {
       var rec = data[d.key];
       var doneIds = rec && Array.isArray(rec.done) ? rec.done : [];
-      var doneHabits = HABITS.filter(function (h) { return doneIds.indexOf(h.id) !== -1; });
+      var doneHabits = HABITS.filter(function (h) { return doneIds.includes(h.id); });
       var note = rec && typeof rec.note === 'string' ? rec.note.trim() : '';
       var eth = toEthiopian(d.date);
 

@@ -106,11 +106,9 @@
     banner.appendChild(close);
 
     var app = document.querySelector('.app');
-    var topbar = document.querySelector('.topbar');
-    if (app && topbar && topbar.parentNode === app) {
-      app.insertBefore(banner, topbar.nextSibling);
-    } else if (app) {
-      app.insertBefore(banner, app.firstChild);
+    if (app) {
+      var topbar = app.querySelector('.topbar');
+      app.insertBefore(banner, topbar ? topbar.nextSibling : app.firstChild);
     } else {
       document.body.appendChild(banner);
     }
@@ -118,8 +116,7 @@
   }
 
   function showBanner() {
-    if (isStandalone() || wasDismissed()) return;
-    if (!deferredPrompt) return;
+    if (isStandalone() || wasDismissed() || !deferredPrompt) return;
     buildBanner().hidden = false;
   }
 
@@ -159,6 +156,7 @@
     hideBanner();
   });
 
+  // Some browsers fire the event before this file runs.
   window.addEventListener('load', function () {
     if (deferredPrompt && !isStandalone() && !wasDismissed()) showBanner();
   });

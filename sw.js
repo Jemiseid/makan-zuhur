@@ -1,4 +1,4 @@
-const CACHE_NAME = 'makan-zuhur-v9';
+const CACHE_NAME = 'makan-zuhur-v10';
 const ASSETS = [
   './',
   './index.html',
@@ -38,7 +38,7 @@ self.addEventListener('fetch', (event) => {
     fetch(event.request)
       .then((res) => {
         const copy = res.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)));
         return res;
       })
       .catch(() => caches.match(event.request).then((r) => r || caches.match('./index.html')))

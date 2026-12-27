@@ -62,7 +62,7 @@
   ];
 
   var TOTAL = HABITS.length;
-  var KEYS = { theme: 'makan-zuhur-theme', data: 'makan-zuhur-data', reading: 'makan-zuhur-reading-open', summary: 'makan-zuhur-summary-open' };
+  var KEYS = { theme: 'makan-zuhur-theme', data: 'makan-zuhur-data', summary: 'makan-zuhur-summary-open' };
 
   /* ---------------- storage ---------------- */
   function loadData() {
@@ -457,14 +457,6 @@
       }
     });
   }
-  function setReading(open) {
-    $('readingToggle').setAttribute('aria-expanded', open ? 'true' : 'false');
-    $('readingBody').hidden = !open;
-    try { localStorage.setItem(KEYS.reading, open ? '1' : '0'); } catch (e) {}
-  }
-  $('readingToggle').addEventListener('click', function () {
-    setReading($('readingBody').hidden);
-  });
 
   /* ---------------- toast ---------------- */
   var toastTimer = null;
@@ -485,9 +477,6 @@
     renderSummary();
     renderReading();
     loadNote();
-    var savedReading = null;
-    try { savedReading = localStorage.getItem(KEYS.reading); } catch (e) {}
-    setReading(savedReading === '1');
     var savedSummary = null;
     try { savedSummary = localStorage.getItem(KEYS.summary); } catch (e) {}
     setSummary(savedSummary !== '0');

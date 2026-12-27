@@ -128,9 +128,9 @@
     function check() {
       try { reg.update(); } catch (e) {}
     }
+    check();
     document.addEventListener('visibilitychange', function () {
       if (document.visibilityState === 'visible') check();
     });
-    window.addEventListener('load', check);
   }).catch(function () {});
 })();

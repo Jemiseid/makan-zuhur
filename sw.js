@@ -1,4 +1,4 @@
-const CACHE_NAME = 'makan-zuhur-v11';
+const CACHE_NAME = 'makan-zuhur-v12';
 const ASSETS = [
   './',
   './index.html',

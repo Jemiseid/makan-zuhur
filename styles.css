@@ -299,7 +299,7 @@ textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56, 189
   font-size: 0.68rem;
   font-weight: 700;
   color: #fff;
-  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  background: linear-gradient(135deg, var(--accent-2), var(--accent));
   padding: 2px 8px;
   border-radius: 99px;
   vertical-align: 1px;
@@ -383,7 +383,7 @@ textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56, 189
     radial-gradient(circle at 0 100%, rgba(185, 138, 112, 0.2), transparent 24%),
     #f9f3ea;
 }
-.bc-title { margin: 0; font-size: 1.35rem; font-weight: 800; color: #1c1714; }
+.boundaries-card h3.bc-title { margin: 0; font-size: 1.5rem; font-weight: 800; color: #1c1714; line-height: 1.4; }
 .bc-rule {
   display: flex; align-items: center; justify-content: center; gap: 10px;
   margin: 10px auto 12px; color: #b98a70;
@@ -393,8 +393,8 @@ textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(56, 189
   font-family: Georgia, "Times New Roman", serif;
   font-size: 3.6rem; line-height: 0.8; color: #b5725a; margin: 6px 0 10px;
 }
-.boundaries-card p { margin: 0 0 12px; font-size: 0.98rem; line-height: 1.85; color: #2a211c; }
-.boundaries-card p.bc-foot { margin: 14px 0 0; font-size: 0.82rem; font-weight: 700; color: #6b4f42; }
+.boundaries-card p { margin: 0 0 12px; font-size: 1rem; line-height: 1.85; color: #2a211c; }
+.boundaries-card p.bc-foot { margin: 14px 0 0; font-size: 0.85rem; font-weight: 700; color: #6b4f42; }
 
 .foot { text-align: center; color: var(--muted); font-size: 0.76rem; margin-top: 18px; }
 

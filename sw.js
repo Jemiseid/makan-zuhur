@@ -1,13 +1,8 @@
-const CACHE_NAME = 'makan-zuhur-v21';
+const CACHE_NAME = 'makan-zuhur-v22';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
-  './ibn-arabi.js',
-  './ibn-arabi-2.js',
-  './ibn-arabi-3.js',
-  './ibn-arabi-4.js',
-  './ibn-arabi-5.js',
   './app.js',
   './install.js',
   './update.js',
